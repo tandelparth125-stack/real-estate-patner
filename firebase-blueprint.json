@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "A real estate listing managed by a pr369 agent.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the agent who owns this listing."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Short reference code (e.g., PR-101)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Listing headline."
+        },
+        "propertyType": {
+          "type": "string",
+          "enum": ["flat", "row_house", "bungalow", "land"],
+          "description": "Property category."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Primary neighborhood or locality."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "City name."
+        },
+        "bhk": {
+          "type": "number",
+          "description": "Number of bedrooms (0 for land plots)."
+        },
+        "priceLakhs": {
+          "type": "number",
+          "description": "Price in INR Lakhs."
+        },
+        "areaSqFt": {
+          "type": "number",
+          "description": "Carpet or plot area in square feet."
+        },
+        "possession": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Possession timeline (e.g., Ready to Move, Dec 2027)."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 800,
+          "description": "Concise English listing description."
+        },
+        "descriptionGu": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Concise Gujarati listing description."
+        },
+        "listingUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Shareable property page or brochure URL."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Property photograph URL or bundled asset path."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["available", "reserved", "sold"],
+          "description": "Inventory status."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 8 short highlight phrases."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "code",
+        "title",
+        "propertyType",
+        "location",
+        "city",
+        "bhk",
+        "priceLakhs",
+        "areaSqFt",
+        "possession",
+        "description",
+        "descriptionGu",
+        "listingUrl",
+        "imageUrl",
+        "status",
+        "highlights",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "A real estate client lead with extracted requirements and WhatsApp summaries.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the agent managing this client."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Client full name."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Client phone number (PII, owner-only read)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "gu"],
+          "description": "Preferred WhatsApp communication language."
+        },
+        "propertyType": {
+          "type": "string",
+          "enum": ["flat", "row_house", "bungalow", "land", "any"],
+          "description": "Requested property type."
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Preferred location or locality."
+        },
+        "bhk": {
+          "type": "number",
+          "description": "Requested BHK count (0 if unspecified or land)."
+        },
+        "budgetMinLakhs": {
+          "type": "number",
+          "description": "Minimum budget in INR Lakhs."
+        },
+        "budgetMaxLakhs": {
+          "type": "number",
+          "description": "Maximum budget in INR Lakhs."
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["buy", "invest", "rent"],
+          "description": "Transaction purpose."
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["hot", "warm", "cold"],
+          "description": "Lead urgency."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["new", "contacted", "site_visit", "negotiation", "closed", "lost"],
+          "description": "CRM pipeline stage."
+        },
+        "rawInput": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Original voice transcript or pasted inquiry text."
+        },
+        "interactionSummary": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Extracted summary of the client interaction."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Agent follow-up notes."
+        },
+        "matchedPropertyIds": {
+          "type": "array",
+          "description": "Up to 10 matched property document IDs."
+        },
+        "whatsappSummaryEn": {
+          "type": "string",
+          "maxLength": 3000,
+          "description": "Generated English WhatsApp summary."
+        },
+        "whatsappSummaryGu": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Generated Gujarati WhatsApp summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "phone",
+        "preferredLanguage",
+        "propertyType",
+        "location",
+        "bhk",
+        "budgetMinLakhs",
+        "budgetMaxLakhs",
+        "purpose",
+        "urgency",
+        "stage",
+        "rawInput",
+        "interactionSummary",
+        "notes",
+        "matchedPropertyIds",
+        "whatsappSummaryEn",
+        "whatsappSummaryGu",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "A scheduled follow-up reminder for a client lead.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the agent."
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced client document ID."
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Denormalized client name."
+        },
+        "clientPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Denormalized client phone number (PII, owner-only read)."
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO date YYYY-MM-DD."
+        },
+        "dueTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$",
+          "description": "24-hour time HH:mm."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Contextual reason for follow-up."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Reminder priority."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed", "cancelled"],
+          "description": "Reminder completion state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "clientId",
+        "clientName",
+        "clientPhone",
+        "dueDate",
+        "dueTime",
+        "reason",
+        "priority",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Agent-owned property inventory listings."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Agent-owned client leads containing PII and extracted requirements."
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Agent-owned follow-up reminders linked to clients."
+    }
+  }
+}
